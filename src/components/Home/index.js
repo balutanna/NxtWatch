@@ -140,27 +140,29 @@ class Home extends Component {
               <Header />
               <NavigationBar />
               <HomeContainer data-testid="home" bgColor={bgColor}>
-                <BannerContainer data-testid="banner" display={display}>
-                  <BannerLeftPart>
-                    <BannerImage
-                      src={`${IMG_BASE}/nxt-watch-logo-light-theme-img.png`}
-                      alt="nxt watch logo"
-                    />
-                    <BannerText>
-                      Buy Nxt Watch Premium prepaid plans with <br /> UPI
-                    </BannerText>
-                    <BannerButton type="button">GET IT NOW</BannerButton>
-                  </BannerLeftPart>
-                  <BannerRightPart>
-                    <BannerCloseButton
-                      data-testid="close"
-                      type="button"
-                      onClick={this.onCloseBanner}
-                    >
-                      <AiOutlineClose size={25} />
-                    </BannerCloseButton>
-                  </BannerRightPart>
-                </BannerContainer>
+                {bannerDisplay === 'flex' && (
+                  <BannerContainer data-testid="banner" display={display}>
+                    <BannerLeftPart>
+                      <BannerImage
+                        src={`${IMG_BASE}/nxt-watch-logo-light-theme-img.png`}
+                        alt="nxt watch logo"
+                      />
+                      <BannerText>
+                        Buy Nxt Watch Premium prepaid plans with <br /> UPI
+                      </BannerText>
+                      <BannerButton type="button">GET IT NOW</BannerButton>
+                    </BannerLeftPart>
+                    <BannerRightPart>
+                      <BannerCloseButton
+                        data-testid="close"
+                        type="button"
+                        onClick={this.onCloseBanner}
+                      >
+                        <AiOutlineClose size={25} />
+                      </BannerCloseButton>
+                    </BannerRightPart>
+                  </BannerContainer>
+                )}
                 <SearchContainer>
                   <SearchInput
                     type="search"

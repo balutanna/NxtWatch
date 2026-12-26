@@ -71,6 +71,7 @@ export const ButtonText = styled.span`
   margin-left: 5px;
   font-family: 'Roboto';
   font-size: 14px;
+  color: ${props => props.color};
 `
 
 export const HrLine = styled.hr`

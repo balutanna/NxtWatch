@@ -1,7 +1,9 @@
 import styled from 'styled-components'
 
-const BANNER_BG =
-  ['https://assets.','ccbp.in/frontend/react-js/nxt-watch-banner-bg.png'].join('')
+const BANNER_BG = [
+  'https://assets.',
+  'ccbp.in/frontend/react-js/nxt-watch-banner-bg.png',
+].join('')
 
 export const HomeContainer = styled.div`
   background-color: ${props => props.bgColor};

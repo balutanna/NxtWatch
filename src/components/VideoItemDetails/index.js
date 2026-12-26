@@ -119,7 +119,7 @@ class VideoItemDetails extends Component {
     return (
       <ThemeAndVideoContext.Consumer>
         {value => {
-          const {isDarkTheme, addVideo, savedVideos} = value
+          const {isDarkTheme, addVideo, savedVideos = []} = value
           const textColor = isDarkTheme ? '#64748b' : '#231f20'
           const likeIconColor = isLiked ? '#2563eb' : '#64748b'
           const dislikeIconColor = isDisLiked ? '#2563eb' : '#64748b'
@@ -163,7 +163,7 @@ class VideoItemDetails extends Component {
                       onClick={this.clickLiked}
                     >
                       <AiOutlineLike size={25} />
-                      <ButtonText>Like</ButtonText>
+                      <ButtonText color={likeIconColor}>Like</ButtonText>
                     </SocialButton>
                   </BtnContainer>
                   <BtnContainer>
@@ -173,7 +173,7 @@ class VideoItemDetails extends Component {
                       onClick={this.clickDisLiked}
                     >
                       <AiOutlineDislike size={25} />
-                      <ButtonText>Dislike</ButtonText>
+                      <ButtonText color={dislikeIconColor}>Dislike</ButtonText>
                     </SocialButton>
                   </BtnContainer>
                   <BtnContainer>
@@ -183,7 +183,9 @@ class VideoItemDetails extends Component {
                       onClick={onClickSave}
                     >
                       <BiListPlus size={25} />
-                      <ButtonText>{isSaved ? 'Saved' : 'Save'}</ButtonText>
+                      <ButtonText color={saveIconColor}>
+                        {isSaved ? 'Saved' : 'Save'}
+                      </ButtonText>
                     </SocialButton>
                   </BtnContainer>
                 </PlaySocialButtonsContainer>
@@ -247,7 +249,7 @@ class VideoItemDetails extends Component {
               <NavigationBar />
               <VideoDetailViewContainer
                 data-testid="videoItemDetails"
-                bgColor={bgColor}
+                bgcolor={bgColor}
               >
                 {this.renderVideoDetailView()}
               </VideoDetailViewContainer>
